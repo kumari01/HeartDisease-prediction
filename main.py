@@ -3,6 +3,7 @@ import pickle
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 
 from PatientDetails import PatientData
 
@@ -12,6 +13,13 @@ with (BASE_DIR / "rf.pkl").open("rb") as pickle_in:
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.post("/predict")
 def predict(data: PatientData):
