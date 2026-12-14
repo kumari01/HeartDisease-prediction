@@ -1,6 +1,7 @@
 const form = document.querySelector('form');
 const result = document.querySelector('#prediction-result');
 const submitButton = form.querySelector('button[type="submit"]');
+const predictionUrl = 'https://heartdisease-prediction-1-fj3q.onrender.com/predict';
 
 form.addEventListener('submit', async (event) => {
     event.preventDefault(); // Prevent the default form submission behavior
@@ -12,7 +13,7 @@ form.addEventListener('submit', async (event) => {
     );
     submitButton.textContent = 'Predicting...'; // Update button text to indicate processing
     try {
-      const res = await fetch("/predict", {
+      const res = await fetch(predictionUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
