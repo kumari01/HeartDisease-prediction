@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Heart Disease Prediction</h1>
+            <p>Enter the patient’s details and clinical readings to get a prediction.</p>
+            <svg viewBox="0 0 250 50" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M0 30H80l10-8 10 8h12l8-24 12 40 10-25 8 9h20q14-16 28 0h52"/>
+            </svg>
+        </header>
+
+        <form id="prediction-form">
+            <fieldset>
+                <legend>Patient details</legend>
+                <div class="grid">
+                    <div><label for="age">Age (years)</label>
+                    <input id="age" name="age" type="number" min="1" max="120" required></div>
+                    <div><label for="sex">Sex</label>
+                    <select id="sex" name="sex"><option value="0">Female</option><option value="1">Male</option></select></div>
+                    <div><label for="cp">Chest pain type</label>
+                    <select id="cp" name="cp">
+                        <option value="0">Typical angina</option><option value="1">Atypical angina</option>
+                        <option value="2">Non-anginal pain</option><option value="3">Asymptomatic</option>
+                    </select></div>
+                    <div><label for="exang">Exercise induced angina</label>
+                    <select id="exang" name="exang"><option value="0">No</option><option value="1">Yes</option></select></div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+            <legend>Clinical readings</legend>
+                <div class="grid">
+                    <div><label for="trestbps">Resting blood pressure</label>
+                    <input id="trestbps" name="trestbps" type="number" min="50" max="250" placeholder="mm Hg" required></div>
+                    <div><label for="chol">Serum cholesterol</label>
+                    <input id="chol" name="chol" type="number" min="80" max="700" placeholder="mg/dL" required></div>
+                    <div><label for="fbs">Fasting blood sugar above 120 mg/dL</label>
+                    <select id="fbs" name="fbs"><option value="0">False</option><option value="1">True</option></select></div>
+                    <div><label for="restecg">Resting ECG results</label>
+                    <select id="restecg" name="restecg">
+                        <option value="0">Normal</option><option value="1">ST-T wave abnormality</option>
+                        <option value="2">Left ventricular hypertrophy</option>
+                    </select></div>
+                    <div><label for="thalach">Maximum heart rate achieved</label>
+                    <input id="thalach" name="thalach" type="number" min="50" max="250" placeholder="bpm" required></div>
+                    <div><label for="oldpeak">ST depression induced by exercise</label>
+                    <input id="oldpeak" name="oldpeak" type="number" min="0" max="10" step="0.1" placeholder="e.g. 1.4" required></div>
+                    <div><label for="slope">Slope of the peak exercise ST segment</label>
+                    <select id="slope" name="slope">
+                        <option value="0">Upsloping</option><option value="1">Flat</option><option value="2">Downsloping</option>
+                    </select></div>
+                    <div><label for="ca">Number of major vessels (0-3)</label>
+                    <select id="ca" name="ca">
+                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                    </select></div>
+                    <div><label for="thal">Thalassemia result</label>
+                    <select id="thal" name="thal">
+                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                    </select></div>
+                </div>
+            </fieldset>
+
+            <button type="submit">Predict</button>
+            <p id="prediction-result" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+    <script src="script.js" defer></script>
+</body>
+</html>
